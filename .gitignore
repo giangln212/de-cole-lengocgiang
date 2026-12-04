@@ -222,5 +222,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-.tar
+data/raw/
+*.parquet
+*.tar
 .history
