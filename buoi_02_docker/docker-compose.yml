@@ -1,0 +1,38 @@
+# ==============================================================================
+# XEM TRƯỚC: DOCKER COMPOSE ("NHẠC TRƯỞNG" BẬT CẢ CỤM BẰNG 1 LỆNH)
+# Chạy lệnh:  docker compose up -d
+# Dừng nghỉ:  docker compose stop   (Giữ nguyên Volume pg_data!)
+# ==============================================================================
+
+services:
+  de-postgres:
+    build: .
+    image: cole-postgres:16
+    container_name: de-postgres
+    environment:
+      POSTGRES_PASSWORD: de123
+      POSTGRES_DB: company_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - de-net
+
+  de-adminer:
+    image: adminer
+    container_name: de-adminer
+    ports:
+      - "8081:8080"
+    depends_on:
+      - de-postgres
+    networks:
+      - de-net
+
+networks:
+  de-net:
+    name: de-net
+
+volumes:
+  pg_data:
+    name: pg_data
