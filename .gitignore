@@ -224,6 +224,8 @@ __marimo__/
 .DS_Store
 
 data/raw/
+raw_data/
 *.parquet
 *.tar
 .history
+.DS_Store
