@@ -1,0 +1,16 @@
+Đơn hàng hợp lệ đã thanh toán: 26,820
+Tổng doanh thu thuần: 71,950,021,450 VND
+
+Top 5 thành phố theo doanh thu thuần
+1. Da Nang: 10,980,463,650 VND
+2. Hai Phong: 10,449,198,800 VND
+3. Can Tho: 10,393,561,750 VND
+4. TP HCM: 10,355,763,550 VND
+5. Binh Duong: 10,318,969,450 VND
+
+Tổng số đơn bất thường: 481
+- Missing Payment: 219
+- Double Charge: 118
+- Amount Mismatch: 262
+
+Tổng thời gian chạy: 0.416 giây
