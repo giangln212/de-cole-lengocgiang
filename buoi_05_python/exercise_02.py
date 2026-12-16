@@ -11,8 +11,7 @@ limit   = 5000000   # Ngưỡng cảnh báo giao dịch bất thường
 
 # Kết quả mong đợi: Tổng = 900,000 VND | Dừng tại chỉ số: 5
 
-total = 0
-stop_idx = -1
+total, stop_idx = 0, -1
 for i, amount in enumerate(amounts):
     if amount >= limit:
         stop_idx = i
@@ -25,13 +24,11 @@ for i, amount in enumerate(amounts):
 
 print(f'Tổng = {total:,} VND | Dừng tại chỉ số: {stop_idx}')
 
-total = 0
-stop_idx = -1
-index = 0
+total, stop_idx, index = 0, -1, 0
 
 while index < len(amounts):
     if amounts[index] >= limit:
-        stop_idx = i
+        stop_idx = index
         break
     
     if amounts[index] <= 0:
