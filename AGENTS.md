@@ -6,28 +6,23 @@
   - `README.md`: mô tả tổng quan repository.
   - `architecture.md`: tài liệu kiến trúc tổng thể của repository (cần cập nhật đồng bộ khi bổ sung module/pipeline mới).
   - `.gitignore`: chuẩn hóa cho Python (`uv`, `poetry`, `pytest`, `ruff`, `mypy`, Jupyter) và bỏ qua file nhạy cảm/dữ liệu thô (`.env`, `data/raw/`, `*.parquet`, `*.tar`, `.history`).
-  - `.agents/skills/`: lưu trữ các bộ skill chuyên biệt cho Data Engineering (`agents`, `awesome-data-engineering-skills`, `dbt-agent-skills`, `ai-dev-kit`).
+  - `.agents/skills/`: lưu trữ chín skill Data Engineering được liệt kê trong phần Skill Routing.
 - **Định hướng công nghệ:** Python, SQL, Data Modeling / Data Quality, Apache Airflow, dbt và hạ tầng dữ liệu.
 
 ## Skill Routing
-Các skill đã được đặt ở cấp 1 tại `.agents/skills/<skill-name>/SKILL.md` để Antigravity tự động khám phá. Trước khi thực hiện tác vụ thuộc các nhóm dưới đây, agent **phải đọc file `SKILL.md` tương ứng** để tuân thủ quy trình và best practices:
+Repo nạp chín skill Data Engineering từ `.agents/skills/<skill-name>/SKILL.md`. Trước khi thực hiện tác vụ trong bảng, agent **phải đọc file `SKILL.md` tương ứng**.
 
 | Tác vụ / Miền công việc | Skill sử dụng | Đường dẫn |
 | :--- | :--- | :--- |
 | Viết, review hoặc test code Python / Notebook | `python-dev` | `.agents/skills/python-dev/SKILL.md` |
-| Tối ưu & viết truy vấn SQL | `optimizing-sql-queries` | `.agents/skills/optimizing-sql-queries/SKILL.md` |
-| Xây dựng pipeline ingestion & biến đổi idempotent | `building-ingestion-pipelines`, `writing-idempotent-transformations` | `.agents/skills/<skill>/SKILL.md` |
-| Thiết kế kiến trúc Medallion & Dimensional Modeling | `designing-medallion-architecture`, `modeling-dimensional-data` | `.agents/skills/<skill>/SKILL.md` |
-| Kiểm soát chất lượng dữ liệu & Data Contracts | `implementing-data-quality-checks`, `designing-data-contracts` | `.agents/skills/<skill>/SKILL.md` |
-| Thiết kế, viết, test và debug Airflow DAG | `authoring-dags`, `testing-dags`, `debugging-dags`, `airflow` | `.agents/skills/<skill>/SKILL.md` |
-| Tích hợp dbt với Airflow (Cosmos) | `cosmos-dbt-core` | `.agents/skills/cosmos-dbt-core/SKILL.md` |
-| Xây dựng, kiểm thử và tài liệu hóa dbt models | `building-dbt-models`, `testing-dbt-projects`, `documenting-dbt-models` | `.agents/skills/<skill>/SKILL.md` |
-| Vận hành dbt CLI, unit test & xử lý lỗi dbt | `using-dbt-for-analytics-engineering`, `running-dbt-commands`, `adding-dbt-unit-test`, `troubleshooting-dbt-job-errors` | `.agents/skills/<skill>/SKILL.md` |
-| Review code & CI/CD cho data pipeline | `reviewing-data-pipeline-code`, `implementing-data-cicd` | `.agents/skills/<skill>/SKILL.md` |
-
-> **Quy tắc chọn skill khi trùng chủ đề:**
-> - Với Airflow: ưu tiên `airflow`, `authoring-dags`, `testing-dags`, `debugging-dags` (nhóm Astronomer) cho quy trình CLI/thực thi DAG, kết hợp `authoring-airflow-dags`, `debugging-airflow-pipelines` cho pattern thiết kế tổng quát.
-> - Với dbt: dùng `using-dbt-for-analytics-engineering`, `running-dbt-commands`, `adding-dbt-unit-test`, `troubleshooting-dbt-job-errors` (nhóm dbt Labs) cho chuẩn vận hành CLI/unit test, và `building-dbt-models`, `testing-dbt-projects`, `documenting-dbt-models` cho thiết kế layer/model.
+| Phân tích `EXPLAIN` và tối ưu truy vấn SQL | `optimizing-sql-queries` | `.agents/skills/optimizing-sql-queries/SKILL.md` |
+| Nạp dữ liệu batch hoặc incremental từ file, API và database | `building-ingestion-pipelines` | `.agents/skills/building-ingestion-pipelines/SKILL.md` |
+| Khử trùng lặp, upsert và đảm bảo kết quả ổn định khi chạy lại | `writing-idempotent-transformations` | `.agents/skills/writing-idempotent-transformations/SKILL.md` |
+| Kiểm tra freshness, khóa trùng, giá trị NULL và toàn vẹn tham chiếu | `implementing-data-quality-checks` | `.agents/skills/implementing-data-quality-checks/SKILL.md` |
+| Điều tra pipeline lỗi hoặc dữ liệu thiếu, trùng, sai lệch | `debugging-data-pipelines` | `.agents/skills/debugging-data-pipelines/SKILL.md` |
+| Xác định grain và thiết kế bảng fact, dimension | `modeling-dimensional-data` | `.agents/skills/modeling-dimensional-data/SKILL.md` |
+| Xây dựng, kiểm thử và xử lý lỗi model dbt | `using-dbt-for-analytics-engineering` | `.agents/skills/using-dbt-for-analytics-engineering/SKILL.md` |
+| Thiết kế và viết Airflow DAG, cấu hình lịch chạy và retry | `authoring-airflow-dags` | `.agents/skills/authoring-airflow-dags/SKILL.md` |
 
 ## General Rules
 - **Bảo mật & dữ liệu:** Tuyệt đối không commit file `.env`, thông tin xác thực, API key, `data/raw/` hoặc các file dữ liệu lớn (`*.parquet`, `*.tar`) lên Git. Không hardcode secret trong code hay cấu hình.
