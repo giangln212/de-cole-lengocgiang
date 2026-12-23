@@ -52,9 +52,11 @@ def main() -> None:
      .reset_index(drop=True)
      )
   orders_clean["unit_price"] = orders_clean["unit_price"].map(normalize_price)
-  orders_clean["city"] = orders_clean["city"].map(normalize_city)
 
-  customer_raw = pd.read_csv(RAW_DATA_DIR / "customers.csv")
+  customer_raw = pd.read_csv(RAW_DATA_DIR / "customers.csv", 
+                           usecols=["customer_id", "city", "full_name"])
+  customer_clean = customer_raw.copy()
+  customer_clean["city"] = customer_clean["city"].map(normalize_city)
 
   product_raw = pd.read_csv(RAW_DATA_DIR / "products.csv", 
                            usecols=["product_id", "category", "category"])
