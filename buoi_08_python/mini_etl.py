@@ -14,23 +14,24 @@ def normalize_time(value: str) -> str:
 def normalize_price(value: str) -> int:
   value = value.strip().upper()
   if value.isdecimal():
-      return int(value)
+    return int(value)
   if value.endswith("VND"):
-      value = value[:-3].strip()
+    value = value[:-3].strip()
   if not MONEY_PATTERN.fullmatch(value):
-      raise ValueError("invalid VND amount")
+    return None
   return int(value.replace(",", "").split(".", 1)[0])
 
 def normalize_phone(value: str) -> str:
-  # Xóa khoảng trắng, dấu chấm, dấu gạch ngang
   phone = re.sub(r"[\s.-]+", "", value)
 
-  # Chuyển +84 hoặc 84 thành 0
   phone = re.sub(r"^\+?84", "0", phone)
   if re.fullmatch(r"0[35789][0-9]{8}", phone):
     return phone
   else:
     return None
+
+def normalize_city(value: str) -> str:
+  return {"hcm": "tp hcm", "ho chi minh": "tp hcm", "hanoi": "ha noi"}.get(value, value)
 
 def main() -> None:
   orders_raw = pd.read_csv(RAW_DATA_DIR / "orders_raw.csv", 
@@ -52,14 +53,16 @@ def main() -> None:
      )
   orders_clean["unit_price"] = orders_clean["unit_price"].map(normalize_price)
 
-  customer_raw = pd.read_csv(RAW_DATA_DIR / "customers.csv")
+  customer_raw = pd.read_csv(RAW_DATA_DIR / "customers.csv", 
+                           usecols=["customer_id", "city", "full_name"])
+  customer_clean = customer_raw.copy()
+  customer_clean["city"] = customer_clean["city"].map(normalize_city)
 
   product_raw = pd.read_csv(RAW_DATA_DIR / "products.csv", 
                            usecols=["product_id", "category", "category"])
 
   product_clean = product_raw.copy()
   product_clean['category'] = product_clean['category'].str.strip().str.title()
-
   
   orders_full = (
     orders_clean
